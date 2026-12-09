@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Задания мастера — WoW Forever</title>
+<meta name="description" content="Планировщик заданий мастера WoW Forever для Орды: связки соседних зон с наибольшей репутацией, карта, маршрут и список крафта.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Задания мастера — WoW Forever">
+<meta property="og:description" content="Связки соседних зон с наибольшей репутацией, карта, маршрут на день и список крафта. Для Орды.">
+<meta property="og:url" content="https://haganeedo.github.io/wow-forever-writs/">
+<meta property="og:image" content="https://haganeedo.github.io/wow-forever-writs/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3a0c08">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235c120d'/%3E%3Cpath d='M16 4l10 12-10 12L6 16z' fill='%23f0c75e' stroke='%232a1606' stroke-width='2'/%3E%3Cpath d='M16 10l5 6-5 6-5-6z' fill='%23b3832c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -237,24 +247,109 @@ td.tr{width:66px}
   #list tr.sel{background:linear-gradient(90deg,rgba(240,199,94,.13),rgba(240,199,94,.04));box-shadow:inset 3px 0 0 var(--gold)}
   .zsel .sp{display:none}
 }
+
+/* ===== доработки 5–7 и остальное ===== */
+:root{--muted:#b5a586;--dim:#8f806a}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#maps g[data-z]:focus{outline:none}
+#maps g[data-z]:focus-visible circle{stroke:#fff;stroke-width:3.5}
+/* шапка */
+header{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;flex-wrap:wrap}
+.hs{display:flex;gap:8px}
+.sub .tj{color:var(--j)} .sub .te{color:#7db8ff} .sub .ta{color:#c98bff}
+.hs div{min-width:96px;text-align:center;padding:7px 12px;background:rgba(10,6,4,.55);border:1px solid rgba(201,154,60,.5);border-radius:5px;box-shadow:inset 0 1px 6px rgba(0,0,0,.6)}
+.hs b{display:block;font:700 26px/1.05 var(--serif);color:var(--gold)}
+.hs span{font-size:11.5px;color:#d6c19a}
+/* фильтры в одну строку */
+.filters{gap:8px 14px;padding:10px 28px}
+.filters .sep{width:1px;height:22px;background:var(--line)}
+.fg>b{font-size:14px}
+.chip{display:inline-flex;align-items:center;gap:6px}
+.pi{width:18px;height:18px;border-radius:3px;border:1px solid #000;box-shadow:0 0 0 1px rgba(201,154,60,.35);flex:none}
+.chip .pi{width:16px;height:16px;margin-left:-4px}
+.chip small{font-size:11px;opacity:.75}
+@media(max-width:1560px){#fTier .chip small{display:none}}
+input[type=range]{width:90px}
+.chip:not(.on) .pi{filter:grayscale(.85) brightness(.7)}
+input[type=search]{width:190px}
+/* подсказка */
+.hint{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;margin-bottom:22px;padding:14px 18px;border:1px solid var(--edge);border-radius:6px;
+  background:linear-gradient(90deg,rgba(142,27,20,.35),rgba(34,26,17,.9) 45%);box-shadow:inset 0 0 0 1px #0b0805,inset 0 0 0 2px rgba(240,199,94,.12)}
+.hint[hidden]{display:none}
+.hint .ht{font:700 19px var(--serif);color:#f7e3b0}
+.hint ol{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;margin:0;padding:0;flex:1}
+.hint li{display:flex;align-items:center;gap:8px;font-size:13px}
+.hint li span{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-content:center;font-size:11px;font-weight:800;color:#2a1606;background:radial-gradient(circle at 35% 30%,#ffe7a3,#d9a441 55%,#8a5f1c)}
+/* карта: наведение и карточка зоны */
+.map{position:relative}
+#maps g[data-z] circle{transition:stroke-width .12s,fill-opacity .12s}
+#maps g[data-z]:hover circle{stroke:#fff4dc;stroke-width:2.5;fill-opacity:.8}
+.mtip{position:absolute;z-index:3;pointer-events:none;min-width:170px;max-width:240px;padding:9px 12px;border:1px solid var(--gold2);border-radius:5px;
+  background:linear-gradient(#2b2013,#15100a);box-shadow:0 8px 24px rgba(0,0,0,.7),inset 0 0 0 1px rgba(240,199,94,.15);font-size:12px}
+.mtip b{font:700 16px var(--serif);color:#f7e3b0;display:block}
+.mtip .mr{color:var(--gold);font-weight:700;font-size:15px;margin:2px 0 4px}
+.mtip .mr small{color:var(--muted);font-weight:400;font-size:12px}
+.mtip .tl{display:flex;flex-wrap:wrap;gap:2px 10px;color:var(--muted)}
+.mtip .tl i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
+.mtip .mi{color:var(--j);margin-top:4px}
+.mtip .mh{color:var(--dim);margin-top:5px;font-style:italic}
+/* список: сворачивание и закреплённые заголовки */
+.zone{overflow:visible}
+.zh{position:sticky;top:var(--fh,0px);z-index:2;cursor:pointer;border-radius:5px 5px 0 0;user-select:none}
+.zh .n:before{content:"▾";display:inline-block;width:14px;color:var(--gold2);font-size:13px;transition:transform .15s}
+.zone.fold .zh{border-bottom:0;border-radius:5px}
+.zone.fold .zh .n:before{transform:rotate(-90deg)}
+.zone.fold table{display:none}
+.zh .m em{color:var(--j);font-style:normal}
+#list tr{cursor:pointer}
+td.pf span{display:flex;align-items:center;gap:6px;line-height:1.7}
+td.pf .pi{width:16px;height:16px}
+td.pf{width:170px}
+/* галочки в стиле страницы */
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:16px;height:16px;margin:0;border:1px solid var(--edge);border-radius:3px;background:#0d0a07;display:inline-grid;place-content:center;cursor:pointer;box-shadow:inset 0 1px 3px #000;vertical-align:middle;flex:none}
+input[type=checkbox]:hover{border-color:var(--gold)}
+input[type=checkbox]:checked{background:linear-gradient(#f5d27a,#b3832c);border-color:#f0c75e}
+input[type=checkbox]:checked:after{content:"";width:4px;height:8px;border:solid #2a1606;border-width:0 2px 2px 0;transform:translate(0,-1px) rotate(45deg)}
+/* наверх */
+.totop{position:fixed;right:20px;bottom:20px;z-index:15;width:42px;height:42px;border-radius:50%;border:1px solid var(--gold2);background:linear-gradient(#3a2a14,#1f160b);color:var(--gold);font-size:15px;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:.2s;box-shadow:0 4px 14px rgba(0,0,0,.6)}
+.totop.on{opacity:1;pointer-events:auto;transform:none}
+.totop:hover{color:#fff3d6;border-color:var(--gold)}
+@media(max-width:1100px){.totop{bottom:76px;right:14px}}
+@media(max-width:700px){
+  header{padding:16px 16px 14px}
+  .hs{width:100%} .hs div{flex:1;min-width:0;padding:6px 4px} .hs b{font-size:21px}
+  .filters .sep{display:none}
+  .hint{padding:12px 14px} .hint ol{flex-direction:column}
+  .zh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
+  .zh .n{grid-column:1;grid-row:1} .zh .r{grid-column:2;grid-row:1;margin:0}
+  .zh .m{grid-column:1;grid-row:2} .zh button{grid-column:2;grid-row:2}
+  td.pf{width:auto} #list td.pf{display:flex;flex-wrap:wrap;gap:0 12px}
+  .mtip{display:none}
+}
 </style>
 </head>
 <body>
 <header>
-  <h1>Задания мастера <span>WoW Forever</span></h1>
-  <div class="sub">Ежедневные заказы ремесленников: страница для Орды. Награда — репутация у «Дуротарских поставок и логистики» и кошель монет. Подмастерье <b>+75</b>, Умелец <b>+125</b>, Искусник <b>+200</b> репутации.</div>
+  <div class="hl">
+    <h1>Задания мастера <span>WoW Forever</span></h1>
+    <div class="sub">Ежедневные заказы ремесленников для Орды. Награда — репутация у «Дуротарских поставок и логистики» и кошель монет: <b class="tj">Подмастерье +75</b> · <b class="te">Умелец +125</b> · <b class="ta">Искусник +200</b>.</div>
+  </div>
+  <div class="hs" id="hs"></div>
 </header>
 
 <div class="filters">
-  <div class="fg" id="fProf"><b>Профессии</b></div>
-  <div class="fg" id="fTier"><b>Ступень</b></div>
-  <div class="fg"><b>Радиус связки</b><input type="range" id="fRad" min="30" max="160" step="5" value="70"><span id="radV" class="pf"></span></div>
-  <label class="tg"><input type="checkbox" id="fKnown" checked> только с известным местом сдачи</label>
+  <div class="fg" id="fProf" role="group" aria-label="Профессии"></div>
+  <span class="sep"></span>
+  <div class="fg" id="fTier" role="group" aria-label="Ступень"></div>
+  <span class="sep"></span>
+  <div class="fg" title="Насколько далеко друг от друга могут быть зоны одной связки"><b>Радиус</b><input type="range" id="fRad" min="30" max="160" step="5" value="70" aria-label="Радиус связки"><span id="radV" class="pf"></span></div>
+  <label class="tg" title="Скрыть задания, для которых неизвестно, где их сдавать"><input type="checkbox" id="fKnown" checked> только известные</label>
   <input type="search" id="fQ" placeholder="Поиск: предмет, NPC, зона">
 </div>
 
 <main>
   <div>
+    <div class="hint" id="hint" hidden><div class="ht">Как пользоваться</div><ol><li><span>1</span>Выберите связку или отметьте зоны на карте</li><li><span>2</span>Нажмите «В маршрут» или отметьте задания в списке</li><li><span>3</span>Скопируйте маршрут и сдавайте по порядку</li></ol><button class="btn sm" id="hintX">Понятно</button></div>
     <section>
       <h2>Лучшие связки <small>соседние зоны с наибольшей репутацией · клик — показать на карте</small></h2>
       <div class="clusters" id="clusters"></div>
@@ -284,6 +379,7 @@ td.tr{width:66px}
   </aside>
 </main>
 <footer>Данные о заданиях — <a href="https://www.wowhead.com/forever/ru/" target="_blank" rel="noopener">Wowhead</a>. Карта мира © Blizzard Entertainment. Фанатская страница, не связана с Blizzard.</footer>
+<button class="totop" id="totop" title="Наверх" aria-label="Наверх">▲</button>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -648,6 +744,9 @@ const ZRU={}; for(const [en,z] of Object.entries(ZONES)) ZRU[z[0]]=en;
 const TIER={Journeyman:{ru:'Подмастерье',rep:75,c:'var(--j)',k:'j'},Expert:{ru:'Умелец',rep:125,c:'var(--e)',k:'e'},Artisan:{ru:'Искусник',rep:200,c:'var(--a)',k:'a'}};
 const PROF={Alchemy:'Алхимия',Blacksmithing:'Кузнечное дело',Engineering:'Инженерное дело',Leatherworking:'Кожевничество',Tailoring:'Портняжное дело'};
 const WH='https://www.wowhead.com/forever/ru/';
+const PROF_SHORT={Alchemy:'Алхимия',Blacksmithing:'Кузнечное',Engineering:'Инженерное',Leatherworking:'Кожевничество',Tailoring:'Портняжное'};
+const PROF_ICON={Alchemy:'trade_alchemy',Blacksmithing:'trade_blacksmithing',Engineering:'trade_engineering',Leatherworking:'inv_misc_armorkit_17',Tailoring:'trade_tailoring'};
+const picon=p=>`<img class="pi" src="https://wow.zamimg.com/images/wow/icons/small/${PROF_ICON[p]}.jpg" alt="" loading="lazy" onerror="this.remove()">`;
 
 // ---------- сборка данных ----------
 const detail={}; for(const d of WRIT_DETAIL) detail[d[1]]=d;
@@ -682,9 +781,9 @@ function point(w){ // позиция на карте мира
 // ---------- состояние ----------
 const LS='wfWrits.v1';
 let saved={}; try{saved=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){} if(saved.rad&&saved.rad<30) delete saved.rad;
-const st=Object.assign({profs:Object.keys(PROF),tiers:Object.keys(TIER),rad:70,known:true,q:'',picked:[],have:[],view:window.innerWidth<700?'KA':'world'},saved);
+const st=Object.assign({profs:Object.keys(PROF),tiers:Object.keys(TIER),rad:70,known:true,q:'',picked:[],have:[],fold:[],hintSeen:false,view:window.innerWidth<700?'KA':'world'},saved);
 st.zonesOnly=null; st.faction='horde'; // Альянс пока убран со страницы
-const save=()=>{try{localStorage.setItem(LS,JSON.stringify({faction:st.faction,profs:st.profs,tiers:st.tiers,rad:st.rad,known:st.known,picked:st.picked,have:st.have,view:st.view}))}catch(e){}};
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify({faction:st.faction,profs:st.profs,tiers:st.tiers,rad:st.rad,known:st.known,picked:st.picked,have:st.have,fold:st.fold,hintSeen:st.hintSeen,view:st.view}))}catch(e){}};
 
 function hostile(w){const v=st.faction==='horde'?w.rH:w.rA; return v===-1}
 function visible(w){
@@ -704,14 +803,15 @@ function dist(a,b){ // a,b: {c,p}
 function chips(el,items,get,set,cls){
   const box=document.getElementById(el);
   for(const [k,label] of items){
-    const c=document.createElement('span'); c.className='chip '+(cls?cls(k):''); c.textContent=label;
-    const upd=()=>c.classList.toggle('on',get(k)); upd();
+    const c=document.createElement('span'); c.className='chip '+(cls?cls(k):''); c.innerHTML=label; const sm=c.querySelector('small'); if(sm) c.title=sm.textContent; c.tabIndex=0; c.setAttribute('role','button');
+    const upd=()=>{const on=get(k); c.classList.toggle('on',on); c.setAttribute('aria-pressed',on)}; upd();
     c.onclick=()=>{set(k);upd();box.querySelectorAll('.chip').forEach(x=>x._u&&x._u());render()}; c._u=upd;
+    c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click()}};
     box.appendChild(c);
   }
 }
-chips('fProf',Object.entries(PROF),k=>st.profs.includes(k),k=>{st.profs=st.profs.includes(k)?st.profs.filter(x=>x!==k):[...st.profs,k]});
-chips('fTier',Object.entries(TIER).map(([k,v])=>[k,`${v.ru} +${v.rep}`]),k=>st.tiers.includes(k),k=>{st.tiers=st.tiers.includes(k)?st.tiers.filter(x=>x!==k):[...st.tiers,k]},k=>TIER[k].k);
+chips('fProf',Object.keys(PROF).map(k=>[k,picon(k)+PROF_SHORT[k]]),k=>st.profs.includes(k),k=>{st.profs=st.profs.includes(k)?st.profs.filter(x=>x!==k):[...st.profs,k]});
+chips('fTier',Object.entries(TIER).map(([k,v])=>[k,`+${v.rep}<small>${v.ru}</small>`]),k=>st.tiers.includes(k),k=>{st.tiers=st.tiers.includes(k)?st.tiers.filter(x=>x!==k):[...st.tiers,k]},k=>TIER[k].k);
 const fRad=document.getElementById('fRad'); fRad.value=st.rad; fRad.oninput=()=>{st.rad=+fRad.value;render()};
 const fKnown=document.getElementById('fKnown'); fKnown.checked=st.known; fKnown.onchange=()=>{st.known=fKnown.checked;render()};
 const fQ=document.getElementById('fQ'); fQ.oninput=()=>{st.q=fQ.value.trim();render()};
@@ -775,7 +875,7 @@ function mapSvg(list,rt){
   for(const [en,z] of Object.entries(ZONES)){ const cx=X(z[2][0]), cy=Y(z[2][1]), rep=byZone[en]; const pick=st.zonesOnly&&st.zonesOnly.includes(en);
     if(!rep){ s1+=`<circle cx="${cx}" cy="${cy}" r="3" fill="#3a2d1a" opacity=".6"/>`; continue; }
     const r=R(en), k=r*.85; obs.push({x0:cx-k,y0:cy-k,x1:cx+k,y1:cy+k,own:en});
-    s1+=`<g data-z="${en}" style="cursor:pointer"><title>${z[0]} — ${rep} репутации</title><circle cx="${cx}" cy="${cy}" r="${r}" fill="${pick?'#ffd96b':'#e0a83c'}" fill-opacity="${pick?.9:.5}" stroke="${pick?'#fff4dc':'#3a1f08'}" stroke-width="${pick?3:1.5}"/>
+    s1+=`<g data-z="${en}" tabindex="0" role="button" aria-label="${z[0]}, ${rep} репутации" style="cursor:pointer"><circle cx="${cx}" cy="${cy}" r="${r}" fill="${pick?'#ffd96b':'#e0a83c'}" fill-opacity="${pick?.9:.5}" stroke="${pick?'#fff4dc':'#3a1f08'}" stroke-width="${pick?3:1.5}"/>
     <text x="${cx}" y="${cy+(r<13?3:4)}" font-size="${r<13?9:11}" font-weight="700" fill="#1b1206" text-anchor="middle">${rep}</text></g>`;
   }
   // Оргриммар
@@ -838,13 +938,25 @@ function render(){
     if(e.target.closest('[data-add]')){ const ids=c.ws.map(w=>w.id); st.picked=[...new Set([...st.picked,...ids])]; toast(`+${ids.length} в маршрут`); render(); return;}
     const same=zkey(c.zones)===curKey; st.zonesOnly=same?null:[...c.zones];
     if(!same&&st.view!=='world') st.view=c.cont===KA?'KA':'EK'; render();});
+  const nz=new Set(forClusters.filter(w=>w.zoneEn).map(w=>w.zoneEn)).size;
+  document.getElementById('hs').innerHTML=`<div><b>${forClusters.length}</b><span>${pl(forClusters.length,'задание','задания','заданий').replace(/^\d+ /,'')}</span></div><div><b>${nz}</b><span>${pl(nz,'зона','зоны','зон').replace(/^\d+ /,'')}</span></div><div><b>${cl[0]?cl[0].rep:0}</b><span>лучшая связка</span></div>`;
+  document.getElementById('hint').hidden=st.hintSeen;
   // маршрут + карта
   const rt=route();
   const selZ=st.zonesOnly||[]; const selRep=all.filter(w=>!hostile(w)).reduce((a,w)=>a+w.rep,0);
   const contRep={KA:0,EK:0}; forClusters.forEach(w=>{if(w.zoneEn&&!hostile(w)) contRep[ZONES[w.zoneEn][1]===KA?'KA':'EK']+=w.rep});
   const mapsEl=document.getElementById('maps');
   mapsEl.innerHTML=`<div class="mapbar"><div class="seg">${Object.entries(VIEWS).map(([k,v])=>`<button data-view="${k}" class="${st.view===k?'on':''}">${v.n}${v.c?` <small>${contRep[k]}</small>`:''}</button>`).join('')}</div><span class="lg"><i class="lc"></i>репутация в зоне <i class="lr"></i>маршрут</span></div><div class="map"></div>`;
-  mapsEl.querySelector('.map').innerHTML=mapSvg(forClusters,rt);
+  const mapEl=mapsEl.querySelector('.map'); mapEl.innerHTML=mapSvg(forClusters,rt)+'<div class="mtip" hidden></div>';
+  const zinfo={}; forClusters.forEach(w=>{ if(!w.zoneEn||hostile(w)) return; const z=zinfo[w.zoneEn]=zinfo[w.zoneEn]||{rep:0,n:{},cnt:0,inR:0}; z.rep+=w.rep; z.cnt++; z.n[w.tier]=(z.n[w.tier]||0)+1; if(st.picked.includes(w.id)) z.inR++; });
+  const tip=mapEl.querySelector('.mtip');
+  mapEl.querySelectorAll('g[data-z]').forEach(g=>{
+    g.onmouseenter=()=>{ const en=g.dataset.z, z=zinfo[en], sel=st.zonesOnly&&st.zonesOnly.includes(en);
+      tip.innerHTML=`<b>${ZONES[en][0]}</b><div class="mr">${z.rep} <small>репутации · ${Q(z.cnt)}</small></div><div class="tl">${Object.keys(TIER).map(k=>z.n[k]?`<span><i style="background:${TIER[k].c}"></i>${z.n[k]} × +${TIER[k].rep}</span>`:'').join('')}</div>${z.inR?`<div class="mi">в маршруте: ${z.inR} из ${z.cnt}</div>`:''}<div class="mh">${sel?'клик — убрать из выбора':'клик — выбрать зону'}</div>`; tip.hidden=false; };
+    g.onmousemove=e=>{ const r=mapEl.getBoundingClientRect(); let x=e.clientX-r.left+16, y=e.clientY-r.top+16; if(x+tip.offsetWidth>r.width-6) x=e.clientX-r.left-tip.offsetWidth-12; if(y+tip.offsetHeight>r.height-6) y=e.clientY-r.top-tip.offsetHeight-12; tip.style.left=x+'px'; tip.style.top=y+'px'; };
+    g.onmouseleave=()=>{tip.hidden=true};
+    g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}};
+  });
   if(selZ.length) mapsEl.insertAdjacentHTML('beforeend',`<div class="zsel"><span class="pf">Выбрано:</span>${selZ.map(z=>`<span class="chip on zc">${ZONES[z][0]} <b data-unz="${z}" title="Убрать">×</b></span>`).join('')}<span class="zsum">${selRep} репутации · ${Q(all.length)}</span><span class="sp"></span><button class="btn p" id="zTake">Все в маршрут</button><button class="btn" id="zClr">Сбросить</button></div>`);
   mapsEl.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{st.view=b.dataset.view; render()});
   document.querySelectorAll('#maps g[data-z]').forEach(r=>r.onclick=()=>{const z=r.dataset.z; const cur=st.zonesOnly||[]; const next=cur.includes(z)?cur.filter(x=>x!==z):[...cur,z]; st.zonesOnly=next.length?next:null; render()});
@@ -854,21 +966,25 @@ function render(){
   // список по зонам
   const groups={}; for(const w of all){const k=w.zoneEn||'?'; (groups[k]=groups[k]||[]).push(w)}
   const gk=Object.keys(groups).sort((a,b)=>a==='?'?1:b==='?'?-1:groups[b].reduce((s,w)=>s+w.rep,0)-groups[a].reduce((s,w)=>s+w.rep,0));
-  document.getElementById('listTitle').innerHTML=(st.zonesOnly?`Задания в выбранных зонах <small><a href="#" id="resetZ">показать все</a></small>`:'Все задания')+` <small>${Q(all.length)}, зоны отсортированы по сумме репутации</small>`;
+  document.getElementById('listTitle').innerHTML=(st.zonesOnly?`Задания в выбранных зонах <small><a href="#" id="resetZ">показать все</a></small>`:'Все задания')+` <small>${Q(all.length)}, зоны по сумме репутации · <a href="#" id="foldAll">${gk.every(k=>st.fold.includes(k))?'развернуть все':'свернуть все'}</a></small>`;
+  document.getElementById('foldAll').onclick=e=>{e.preventDefault(); st.fold=gk.every(k=>st.fold.includes(k))?st.fold.filter(k=>!gk.includes(k)):[...new Set([...st.fold,...gk])]; render()};
   const rz=document.getElementById('resetZ'); if(rz) rz.onclick=e=>{e.preventDefault();st.zonesOnly=null;render()};
   document.getElementById('list').innerHTML=gk.map(k=>{
     const ws=groups[k].sort((a,b)=>b.rep-a.rep||a.name.localeCompare(b.name));
     const rep=ws.reduce((s,w)=>s+w.rep,0);
     const zn=k==='?'?'Место сдачи пока неизвестно':ZONES[k][0];
-    return `<div class="zone"><div class="zh"><span class="n">${zn}</span><span class="m">${k==='?'?'':ZONES[k][1]+' · '}${Q(ws.length)}</span>${k!=='?'?`<button data-zall="${k}">все в маршрут</button>`:''}<span class="r">${rep}</span></div><table>${ws.map(w=>{
+    const fold=st.fold.includes(k), inR=ws.filter(w=>st.picked.includes(w.id)).length;
+    return `<div class="zone${fold?' fold':''}"><div class="zh" data-fold="${k}" tabindex="0" role="button" aria-expanded="${!fold}"><span class="n">${zn}</span><span class="m">${k==='?'?'':ZONES[k][1]+' · '}${Q(ws.length)}${inR?` · <em>${inR} в маршруте</em>`:''}</span>${k!=='?'?`<button data-zall="${k}">все в маршрут</button>`:''}<span class="r">${rep}</span></div><table>${ws.map(w=>{
       const sel=st.picked.includes(w.id);
       const req=(w.req||[]).filter(r=>r[2]>1||r[1].toLowerCase()!==w.item.toLowerCase()).map(r=>`${esc(r[1])}${r[2]>1?' ×'+r[2]:''}`).join(', ');
       return `<tr class="${sel?'sel':''}"><td class="ck"><input type="checkbox" data-id="${esc(w.id)}" ${sel?'checked':''}></td>
       <td class="tr"><span class="tier ${w.tier}" title="${TIER[w.tier].ru}">+${w.rep}</span></td>
       <td><a class="wn ${w.tier}" href="${link(w)}" target="_blank" rel="noopener">${esc(w.item)}</a>${req?`<div class="craft">сдать: ${req}</div>`:''}</td>
       <td class="npc">${w.npc?esc(w.npc):'<span class="unk">NPC неизвестен</span>'}${w.coords?` <span class="co" data-co="${w.coords.join(' ')}" title="Скопировать координаты">${w.coords[0].toFixed(1)}, ${w.coords[1].toFixed(1)}</span>`:w.zoneEn?' <span class="unk">без координат</span>':''}${hostile(w)?`<div class="warn">по данным Wowhead враждебен Орде</div>`:''}</td>
-      <td class="pf">${w.profs.map(p=>PROF[p]).join('<br>')}</td></tr>`}).join('')}</table></div>`}).join('')||'<div class="empty">Нет заданий под эти фильтры.</div>';
+      <td class="pf">${w.profs.map(p=>`<span>${picon(p)}${PROF[p]}</span>`).join('')}</td></tr>`}).join('')}</table></div>`}).join('')||'<div class="empty">Нет заданий под эти фильтры.</div>';
   document.querySelectorAll('#list input[type=checkbox]').forEach(c=>c.onchange=()=>{const id=c.dataset.id; st.picked=c.checked?[...st.picked,id]:st.picked.filter(x=>x!==id); render()});
+  document.querySelectorAll('#list tr').forEach(tr=>tr.onclick=e=>{ if(e.target.closest('a,.co,input,button')) return; const c=tr.querySelector('input'); c.checked=!c.checked; c.onchange(); });
+  document.querySelectorAll('[data-fold]').forEach(h=>{ h.onclick=e=>{ if(e.target.closest('button')) return; const k=h.dataset.fold; st.fold=st.fold.includes(k)?st.fold.filter(x=>x!==k):[...st.fold,k]; render() }; h.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target===h){e.preventDefault();h.click()}}; });
   document.querySelectorAll('[data-zall]').forEach(b=>b.onclick=e=>{e.stopPropagation(); const ids=groups[b.dataset.zall].map(w=>w.id); st.picked=[...new Set([...st.picked,...ids])]; render()});
   document.querySelectorAll('#list .co').forEach(c=>c.onclick=()=>{navigator.clipboard.writeText(c.dataset.co); toast('Координаты скопированы')});
   // панель маршрута
@@ -885,6 +1001,10 @@ function render(){
   document.querySelectorAll('#route .co').forEach(c=>c.onclick=()=>{navigator.clipboard.writeText(c.dataset.co); toast('Координаты скопированы')});
 }
 document.getElementById('bClear').onclick=()=>{st.picked=[];st.have=[];render()};
+document.getElementById('hintX').onclick=()=>{st.hintSeen=true; render()};
+const totop=document.getElementById('totop'); totop.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+window.addEventListener('scroll',()=>totop.classList.toggle('on',scrollY>900),{passive:true});
+const setFH=()=>document.documentElement.style.setProperty('--fh',(getComputedStyle(document.querySelector('.filters')).position==='sticky'?document.querySelector('.filters').offsetHeight:0)+'px'); setFH(); window.addEventListener('resize',setFH);
 document.getElementById('dh').onclick=()=>document.querySelector('aside').classList.toggle('open');
 let rsT; window.addEventListener('resize',()=>{clearTimeout(rsT); rsT=setTimeout(render,150)});
 document.getElementById('bCopy').onclick=()=>{const rt=route(); const txt=rt.order.map((s,i)=>`${i+1}. ${ZONES[s.z][0]}\n`+s.ws.map(w=>`   - ${w.item} → ${w.npc||'?'}${w.coords?' ('+w.coords.join(', ')+')':''} [+${w.rep}]`).join('\n')).join('\n'); navigator.clipboard.writeText(txt||'Маршрут пуст'); toast('Маршрут скопирован')};
